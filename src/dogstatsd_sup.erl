@@ -11,7 +11,7 @@ init(_Args) ->
     Children = [
                 #{
                    id => dogstatsd_worker_pool,
-                   start => {wpool, start_pool, [dogstatsd_worker, [{worker, {dogstatsd_worker, []}}, {workers, WorkerCount}]]},
+                   start => {wpool, start_pool, [dogstatsd_worker, [{worker, {dogstatsd_worker, []}}, {workers, WorkerCount}, {enable_queues, false}]]},
                    restart => permanent,
                    shutdown => infinity,
                    type => supervisor,
