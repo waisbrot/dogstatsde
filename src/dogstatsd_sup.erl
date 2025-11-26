@@ -7,10 +7,11 @@ start_link() ->
     supervisor:start_link({local, ?MODULE}, ?MODULE, []).
 
 init(_Args) ->
+    WorkerCount = stillir:get_config(dogstatsd, worker_pool_size),
     Children = [
                 #{
                    id => dogstatsd_worker_pool,
-                   start => {wpool, start_pool, [dogstatsd_worker, [{worker, {dogstatsd_worker, []}}, {workers, 10}]]},
+                   start => {wpool, start_pool, [dogstatsd_worker, [{worker, {dogstatsd_worker, []}}, {workers, WorkerCount}, {enable_queues, false}]]},
                    restart => permanent,
                    shutdown => infinity,
                    type => supervisor,

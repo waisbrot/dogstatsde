@@ -19,6 +19,7 @@ or in an Erlang config file in all_lowercase.
 | GLOBAL_PREFIX      | string  | `""`          | Prefix to attach before all metric names. The `.` will be inserted for you            |
 | GLOBAL_TAGS        | map     | `#{}`         | Tags to attach to all metrics                                                         |
 | SEND_METRICS       | boolean | `true`        | Set to `false` when you're running tests to disable sending any metrics               |
+| WORKER_POOL_SIZE   | integer | `10`          | Number of worker processes in the UDP send pool                                       |
 | VM_STATS           | boolean | `true`        | Collect stats on the Erlang VM?                                                       |
 | VM_STATS_DELAY     | integer | `60000`       | Time in ms between collection Erlang VM stats                                         |
 | VM_STATS_SCHEDULER | boolean | `true`        | Collect stats on the scheduler?                                                       |

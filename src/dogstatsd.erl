@@ -50,7 +50,7 @@ send_event(Title, Text, Type, Priority, Tags) ->
 
 -spec send({atom(), tuple()}) -> ok.
 send(Data) ->
-    wpool:cast(dogstatsd_worker, Data).
+    wpool:cast(dogstatsd_worker, Data, random_worker).
 
 -define(SPEC_TYPE_1(Type), -spec Type(metric_data() | [metric_data()]) -> ok).
 -define(MK_TYPE_1(Type),
@@ -173,7 +173,8 @@ normalize_metric_data({_Name, _Value, _SampleRate, _Tags} = AlreadyNormalized) -
 
 test_setup() ->
     meck:new(wpool),
-    meck:expect(wpool, 'cast', fun (dogstatsd_worker, _Data) -> ok end).
+    meck:expect(wpool, 'cast',
+                fun (dogstatsd_worker, _Data, random_worker) -> ok end).
 
 test_teardown(_) ->
     meck:unload(wpool).
